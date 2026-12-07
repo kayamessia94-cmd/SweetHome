@@ -1,9 +1,10 @@
-function initListings(items, mode) {
+function _listings(items, mode) {
   const grid = document.getElementById('cards');
   const count = document.getElementById('count');
   const fArea = document.getElementById('f-area');
   const fType = document.getElementById('f-type');
   const fBudget = document.getElementById('f-budget');
+  const Q = (new URLSearchParams(location.search).get('q') || '').toLowerCase();
 
   const money = n => 'UGX ' + n.toLocaleString('en-US') + (mode === 'rent' ? ' / month' : '');
   const budgets = mode === 'rent'
@@ -18,7 +19,8 @@ function initListings(items, mode) {
     const list = items.filter(i =>
       (!fArea.value || i.area === fArea.value) &&
       (!fType.value || i.type === fType.value) &&
-      (!fBudget.value || i.price <= +fBudget.value));
+      (!fBudget.value || i.price <= +fBudget.value) &&
+      (!Q || (i.name + ' ' + i.area + ' ' + i.type).toLowerCase().includes(Q)));
     count.textContent = list.length + (list.length === 1 ? ' property found' : ' properties found');
     grid.innerHTML = list.map(i => `
       <article class="card">
@@ -34,4 +36,10 @@ function initListings(items, mode) {
   }
   [fArea, fType, fBudget].forEach(f => f.addEventListener('change', draw));
   draw();
+}
+
+function initListings(items, mode) {
+  fetch('/api/houses?offer=' + (mode === 'rent' ? 'rent' : 'sale'))
+    .then(r => r.json()).then(d => _listings(Array.isArray(d) && d.length ? d : items, mode))
+    .catch(() => _listings(items, mode));
 }

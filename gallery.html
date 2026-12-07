@@ -16,10 +16,7 @@
     <a class="brand" href="index.html"><img src="Image/SW2.PNG" alt="Sweet Home"></a>
     <button class="burger" aria-label="Menu">&#9776;</button>
     <ul class="menu">
-   <li ><a href="#" class="active" style="color: #020202; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase;border: 2px solid rgb(28, 43, 38); margin-left: 5px;">Login</a></li>
-    <li ><a href="#" class="active" style="color: #020202; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; border: 2px solid rgb(28, 43, 38); margin-left: 5px; margin-right: 5px; ;">Sign-in</a></li>
-
-      <li class="search">
+   <li class="search">
       <form action="#" onsubmit="return false;">
         <input style="font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase;" type="text" placeholder="Search..." aria-label="Search">
       </form>
@@ -38,6 +35,9 @@
       <li><a href="gallery.html" class="active">Gallery</a></li>
       <li><a href="faq.html">FAQ</a></li>
       <li><a href="contact.html">Contact</a></li>
+    <li id="authButtons"><a href="login.html" class="nav-btn">Login</a><a href="signup.html" class="nav-btn">Sign up</a></li>
+      <li id="profileMenu" class="dropdown" hidden><a href="#" id="profileName">Profile &#9662;</a>
+        <ul class="submenu"><li><a href="profile.html">My profile</a></li><li><a href="#" id="logoutBtn">Log out</a></li></ul></li>
     </ul>
   </nav>
   <div class="banner-text">
@@ -81,7 +81,7 @@
     </div>
     <div class="footer-column">
       <h3>Explore</h3>
-      <a href="sale.html">Houses for Sale</a>
+      <a href="buy.html">Houses for Sale</a>
       <a href="rent.html">Houses for Rent</a>
       <a href="hotels.html">Hotels</a>
       <a href="restaurants.html">Restaurants</a>
@@ -99,8 +99,7 @@
 </footer>
 
 <script>
-  document.querySelector('.burger').onclick = () =>
-    document.querySelector('.menu').classList.toggle('open');
+  
 
   const box = document.getElementById('lightbox');
   const boxImg = box.querySelector('img');
@@ -116,5 +115,6 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('show'); });
 </script>
 
+<script src="site.js"></script>
 </body>
 </html>
