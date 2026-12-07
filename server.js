@@ -7,6 +7,7 @@ app.use(express.json(), cookies());
 const SECRET = process.env.JWT_SECRET || 'change-me';
 const pool = sql.connect({
   server: process.env.DB_SERVER || 'localhost', database: 'sweethome',
+  port: 33664,
   user: process.env.DB_USER, password: process.env.DB_PASS,
   options: { trustServerCertificate: true, encrypt: false }
 });
@@ -61,4 +62,4 @@ app.get('/api/houses', wrap(async (req, res) => res.json(await q(`
   { o: req.query.offer === 'sale' ? 'sale' : 'rent' }))));
 
 app.use(express.static(path.join(__dirname, 'public')));
-app.listen(process.env.PORT || 3000, () => console.log('Sweet Home on http://localhost:' + (process.env.PORT || 3000)));
+app.listen(process.env.PORT || 3001, () => console.log('Sweet Home on http://localhost:' + (process.env.PORT || 3000)));
